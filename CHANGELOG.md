@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-20
+
+### Fixed
+- Make `search_by_title` case-insensitive (#21).
+
 ## [1.0.0] - 2026-12-20
 
 ### Added
