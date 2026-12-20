@@ -42,3 +42,11 @@ class Cart:
             print(f"{index}. {item}")
         print(f"Total cost: {self.total_cost():.2f} $")
         print("**************************************************")
+
+    def sort_by_title(self):
+        """Sắp xếp DVD trong giỏ theo tiêu đề (tăng dần, không phân biệt hoa thường), đồng tiêu đề thì giá giảm dần."""
+        self.items.sort(key=lambda dvd: (dvd.title.lower(), -dvd.cost))
+
+    def sort_by_cost(self):
+        """Sắp xếp DVD trong giỏ theo giá giảm dần, đồng giá thì tiêu đề tăng dần."""
+        self.items.sort(key=lambda dvd: (-dvd.cost, dvd.title.lower()))
