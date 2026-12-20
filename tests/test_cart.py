@@ -19,6 +19,19 @@ class TestCart(unittest.TestCase):
         self.assertFalse(result)
         self.assertEqual(len(cart.items), MAX_NUMBERS_ORDERED)
 
+    def test_total_cost_with_discount(self):
+        cart = Cart()
+        cart.add_dvd(DigitalVideoDisc("DVD A", cost=100.0))
+        self.assertAlmostEqual(cart.total_cost_with_discount(20), 80.0)
+
+    def test_total_cost_with_invalid_discount_raises(self):
+        cart = Cart()
+        cart.add_dvd(DigitalVideoDisc("DVD A", cost=100.0))
+        with self.assertRaises(ValueError):
+            cart.total_cost_with_discount(150)
+        with self.assertRaises(ValueError):
+            cart.total_cost_with_discount(-10)
+
 
 if __name__ == "__main__":
     unittest.main()
